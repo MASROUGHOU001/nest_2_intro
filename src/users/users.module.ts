@@ -1,0 +1,16 @@
+import { Module } from '@nestjs/common';
+import { UsersController } from './users.controller';
+import { TypeOrmModule } from '@nestjs/typeorm';
+import { UsersService } from './users.service';
+import { User } from './user.entity';
+import { Profile } from 'src/profile/profile.entity';
+
+
+
+@Module({
+
+    controllers: [UsersController],
+    providers: [UsersService],
+    imports: [TypeOrmModule.forFeature([User, Profile])]
+})
+export class UsersModule {} 
